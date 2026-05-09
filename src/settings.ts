@@ -1,5 +1,5 @@
 import { defaultProviders, providersWithApiKeys } from "./providerList";
-import type { ProviderList, ProviderMap, Settings } from "./types";
+import type {Provider, Settings} from "./types";
 
 /**
  * Parses and retrieves the settings from the given query parameters, environment variables,
@@ -14,7 +14,7 @@ import type { ProviderList, ProviderMap, Settings } from "./types";
 export function getSettings(
 	queries: URLSearchParams,
 	env: { [type: string]: string | undefined },
-	provs: ProviderMap,
+	provs: Map<string, Provider>,
 ): Settings {
 	const settings: Settings = { proxy: false, quality: 92, proxyUrl: "", providers: [] };
 
@@ -92,10 +92,10 @@ function parseRes(resStr: string | null): { width: number; height: number } | un
 
 function parseProviders(
 	provList: string[],
-	provMap: ProviderMap,
+	provMap: Map<string, Provider>,
 	env: { [type: string]: string | undefined },
-): { providers: ProviderList; apiKeys: Map<string, string> } {
-	const providers: ProviderList = [];
+): { providers: Provider[]; apiKeys: Map<string, string> } {
+	const providers: Provider[] = [];
 	const apiKeys = new Map<string, string>();
 
 	for (const prov of provList) {

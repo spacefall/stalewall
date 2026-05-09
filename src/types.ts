@@ -1,16 +1,19 @@
 // Provider type is based on the provide functions
 export type Provider = (arg0: Settings) => Promise<StalewallResponse>;
-// ProviderMap is a map with name of provider and the related provide function
-export type ProviderMap = Map<string, Provider>;
-// ProviderList is just an array of provide functions
-export type ProviderList = Array<Provider>;
+
+export type ProviderSpec = {
+	name: string;
+	provide: Provider;
+	enabledByDefault?: boolean;
+	apiKey?: boolean;
+};
 
 // Settings used in the api, some are parameters, some are environment variables
 export interface Settings {
 	proxy: boolean;
 	proxyUrl: string;
 	quality: number;
-	providers: ProviderList;
+	providers: Provider[];
 	height?: number;
 	width?: number;
 	keys?: Map<string, string>;
